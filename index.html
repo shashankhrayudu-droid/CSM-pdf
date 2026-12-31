@@ -16,7 +16,6 @@
   --border:#e8ebf2;
   --soft:#f0efff;
 }
-
 body.dark {
   --bg:#101522;
   --card:#192235;
@@ -25,28 +24,22 @@ body.dark {
   --border:#2b3850;
   --soft:#29264c;
 }
-
 * {
   box-sizing:border-box;
   margin:0;
   padding:0;
 }
-
 body {
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  transition:.2s;
 }
-
 button,input,select {
   font:inherit;
 }
-
 button {
   cursor:pointer;
 }
-
 header {
   min-height:70px;
   padding:15px 5%;
@@ -59,18 +52,15 @@ header {
   top:0;
   z-index:10;
 }
-
 .logo {
   font-size:23px;
   font-weight:800;
   color:var(--primary);
 }
-
 .header-right {
   display:flex;
   gap:10px;
 }
-
 .theme-btn,.menu-btn {
   background:var(--soft);
   border:0;
@@ -78,24 +68,20 @@ header {
   padding:10px 14px;
   color:var(--text);
 }
-
 .menu-btn {
   display:none;
 }
-
 .layout {
   display:grid;
   grid-template-columns:245px 1fr;
   max-width:1500px;
   margin:auto;
 }
-
 .sidebar {
   padding:25px 18px;
   min-height:calc(100vh - 70px);
   border-right:1px solid var(--border);
 }
-
 .side-title {
   color:var(--muted);
   font-size:11px;
@@ -103,7 +89,6 @@ header {
   letter-spacing:1.2px;
   margin:20px 10px 12px;
 }
-
 .nav-item {
   width:100%;
   display:block;
@@ -115,17 +100,14 @@ header {
   border:0;
   border-radius:10px;
 }
-
 .nav-item.active,.nav-item:hover {
   color:var(--primary);
   background:var(--soft);
 }
-
 .main {
   padding:30px;
   min-width:0;
 }
-
 .welcome {
   background:linear-gradient(120deg,#6255df,#9382f4);
   color:white;
@@ -133,42 +115,35 @@ header {
   padding:32px;
   margin-bottom:25px;
 }
-
 .welcome h1 {
   font-size:28px;
   margin-bottom:10px;
 }
-
 .welcome p {
   opacity:.9;
   line-height:1.5;
 }
-
 .stats {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:15px;
   margin-bottom:28px;
 }
-
 .stat {
   background:var(--card);
   padding:20px;
   border:1px solid var(--border);
   border-radius:14px;
 }
-
 .stat strong {
   display:block;
   font-size:25px;
   margin-bottom:5px;
 }
-
 .stat span {
   color:var(--muted);
   font-size:13px;
 }
-
 .section-heading {
   display:flex;
   justify-content:space-between;
@@ -176,11 +151,9 @@ header {
   gap:12px;
   margin:25px 0 15px;
 }
-
 .section-heading h2 {
   font-size:20px;
 }
-
 .search {
   width:100%;
   padding:14px;
@@ -191,11 +164,9 @@ header {
   outline:none;
   margin-bottom:15px;
 }
-
 .search:focus {
   border-color:var(--primary);
 }
-
 .filters {
   background:var(--card);
   border:1px solid var(--border);
@@ -203,18 +174,15 @@ header {
   padding:16px;
   margin-bottom:22px;
 }
-
 .filters h3 {
   font-size:14px;
   margin-bottom:13px;
 }
-
 .subject-filters {
   display:flex;
   flex-wrap:wrap;
   gap:10px;
 }
-
 .subject-check {
   display:flex;
   align-items:center;
@@ -225,17 +193,14 @@ header {
   font-size:13px;
   cursor:pointer;
 }
-
 .subject-check:has(input:checked) {
   color:var(--primary);
   background:var(--soft);
   border-color:var(--primary);
 }
-
 .subject-check input {
   accent-color:var(--primary);
 }
-
 .filter-bottom {
   display:flex;
   align-items:center;
@@ -243,7 +208,6 @@ header {
   margin-top:15px;
   flex-wrap:wrap;
 }
-
 .filter-bottom select {
   padding:10px;
   background:var(--bg);
@@ -251,7 +215,6 @@ header {
   border:1px solid var(--border);
   border-radius:8px;
 }
-
 .clear-btn {
   border:0;
   background:var(--soft);
@@ -259,14 +222,12 @@ header {
   padding:10px 13px;
   border-radius:8px;
 }
-
 .subject-grid {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
   gap:14px;
   margin-bottom:25px;
 }
-
 .subject-card {
   background:var(--card);
   padding:18px;
@@ -275,17 +236,14 @@ header {
   cursor:pointer;
   transition:.2s;
 }
-
 .subject-card:hover {
   transform:translateY(-3px);
   border-color:var(--primary);
 }
-
 .subject-card.selected {
   border:2px solid var(--primary);
   background:var(--soft);
 }
-
 .subject-icon {
   width:43px;
   height:43px;
@@ -296,22 +254,18 @@ header {
   font-size:22px;
   margin-bottom:12px;
 }
-
 .subject-card h3 {
   font-size:16px;
   margin-bottom:7px;
 }
-
 .subject-card p {
   font-size:12px;
   color:var(--muted);
 }
-
 .document-list {
   display:grid;
   gap:12px;
 }
-
 .document {
   display:flex;
   align-items:center;
@@ -321,8 +275,7 @@ header {
   padding:15px;
   border-radius:12px;
 }
-
-.pdf-icon {
+.file-icon {
   width:44px;
   height:44px;
   display:grid;
@@ -332,31 +285,27 @@ header {
   border-radius:10px;
   font-weight:bold;
   flex-shrink:0;
+  font-size:12px;
 }
-
 .doc-info {
   flex:1;
   min-width:0;
 }
-
 .doc-info h3 {
   font-size:14px;
   margin-bottom:6px;
   overflow-wrap:anywhere;
 }
-
 .doc-info p {
   color:var(--muted);
   font-size:12px;
   line-height:1.5;
 }
-
 .doc-actions {
   display:flex;
   gap:8px;
   flex-wrap:wrap;
 }
-
 .action {
   border:0;
   border-radius:8px;
@@ -366,12 +315,10 @@ header {
   font-size:12px;
   font-weight:bold;
 }
-
 .action.primary {
   background:var(--primary);
   color:white;
 }
-
 .empty {
   padding:35px;
   text-align:center;
@@ -380,7 +327,6 @@ header {
   border-radius:13px;
   line-height:1.6;
 }
-
 .viewer {
   position:fixed;
   inset:0;
@@ -389,12 +335,10 @@ header {
   z-index:50;
   padding:3vh 3vw;
 }
-
 .viewer.show {
   display:flex;
   flex-direction:column;
 }
-
 .viewer-header {
   background:var(--card);
   color:var(--text);
@@ -405,19 +349,16 @@ header {
   align-items:center;
   border-radius:10px 10px 0 0;
 }
-
 .viewer-header h3 {
   font-size:14px;
   overflow-wrap:anywhere;
 }
-
 .viewer iframe {
   width:100%;
   flex:1;
   border:0;
   background:white;
 }
-
 .close {
   background:#e14c55;
   color:white;
@@ -425,58 +366,46 @@ header {
   padding:9px 13px;
   border-radius:8px;
 }
-
 footer {
   text-align:center;
   color:var(--muted);
   padding:25px;
   font-size:12px;
 }
-
 @media(max-width:750px) {
   .layout {
     display:block;
   }
-
   .sidebar {
     display:none;
     min-height:auto;
     border-right:0;
     border-bottom:1px solid var(--border);
   }
-
   .sidebar.open {
     display:block;
   }
-
   .main {
     padding:18px 13px;
   }
-
   .menu-btn {
     display:block;
   }
-
   .welcome {
     padding:24px 18px;
   }
-
   .welcome h1 {
     font-size:23px;
   }
-
   .stats {
     grid-template-columns:1fr 1fr;
   }
-
   .document {
     flex-wrap:wrap;
   }
-
   .doc-actions {
     width:100%;
   }
-
   .viewer {
     padding:10px;
   }
@@ -488,7 +417,6 @@ footer {
 
 <header>
   <div class="logo">📚 StudyVault</div>
-
   <div class="header-right">
     <button class="theme-btn" id="themeBtn">🌙 Theme</button>
     <button class="menu-btn" id="menuBtn">☰</button>
@@ -497,97 +425,88 @@ footer {
 
 <div class="layout">
 
-<aside class="sidebar" id="sidebar">
-
-  <div class="side-title">LIBRARY</div>
-
-  <button class="nav-item active" id="allNav">
-    🏠 All Materials
-  </button>
-
-  <div class="side-title">MY SUBJECTS</div>
-
-  <div id="sidebarSubjects"></div>
-
-</aside>
-
-<main class="main">
-
-<section class="welcome">
-  <h1>Your Academic Library 🚀</h1>
-  <p>All your study materials, notes and PDFs in one place.</p>
-</section>
-
-<section class="stats">
-
-  <div class="stat">
-    <strong id="totalSubjects">8</strong>
-    <span>Total Subjects</span>
-  </div>
-
-  <div class="stat">
-    <strong id="totalPDFs">0</strong>
-    <span>Total PDFs</span>
-  </div>
-
-  <div class="stat">
-    <strong id="totalCategories">5</strong>
-    <span>Categories</span>
-  </div>
-
-</section>
-
-<div class="section-heading">
-  <h2>🔍 Search Materials</h2>
-</div>
-
-<input
-  type="text"
-  class="search"
-  id="search"
-  placeholder="Search PDF name, subject or category..."
->
-
-<section class="filters">
-
-  <h3>Filter by Subjects — Select Multiple</h3>
-
-  <div class="subject-filters" id="subjectFilters"></div>
-
-  <div class="filter-bottom">
-
-    <select id="categoryFilter">
-      <option value="All">All Categories</option>
-      <option value="Notes">Notes</option>
-      <option value="Syllabus">Syllabus</option>
-      <option value="Question Papers">Question Papers</option>
-      <option value="Lab Manuals">Lab Manuals</option>
-      <option value="Others">Others</option>
-    </select>
-
-    <button class="clear-btn" id="clearFilters">
-      Clear All Filters
+  <aside class="sidebar" id="sidebar">
+    <div class="side-title">LIBRARY</div>
+    <button class="nav-item active" id="allNav">
+      🏠 All Materials
     </button>
 
-  </div>
+    <div class="side-title">MY SUBJECTS</div>
+    <div id="sidebarSubjects"></div>
+  </aside>
 
-</section>
+  <main class="main">
 
-<div class="section-heading">
-  <h2>📚 My Subjects</h2>
-  <span id="subjectCount"></span>
-</div>
+    <section class="welcome">
+      <h1>Your Academic Library 🚀</h1>
+      <p>All your study materials, notes and PDFs in one place.</p>
+    </section>
 
-<div class="subject-grid" id="subjects"></div>
+    <section class="stats">
+      <div class="stat">
+        <strong id="totalSubjects">8</strong>
+        <span>Total Subjects</span>
+      </div>
 
-<div class="section-heading">
-  <h2>📄 PDF Documents</h2>
-  <span id="documentCount"></span>
-</div>
+      <div class="stat">
+        <strong id="totalPDFs">0</strong>
+        <span>Total Documents</span>
+      </div>
 
-<div class="document-list" id="documents"></div>
+      <div class="stat">
+        <strong id="totalCategories">0</strong>
+        <span>Categories Used</span>
+      </div>
+    </section>
 
-</main>
+    <div class="section-heading">
+      <h2>🔍 Search Materials</h2>
+    </div>
+
+    <input
+      type="text"
+      class="search"
+      id="search"
+      placeholder="Search file name, subject or category..."
+    >
+
+    <section class="filters">
+      <h3>Filter by Subjects — Select Multiple</h3>
+
+      <div class="subject-filters" id="subjectFilters"></div>
+
+      <div class="filter-bottom">
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Notes">Notes</option>
+          <option value="Syllabus">Syllabus</option>
+          <option value="Question Papers">Question Papers</option>
+          <option value="Assignments">Assignments</option>
+          <option value="Important Questions">Important Questions</option>
+          <option value="Others">Others</option>
+        </select>
+
+        <button class="clear-btn" id="clearFilters">
+          Clear All Filters
+        </button>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>📚 My Subjects</h2>
+      <span id="subjectCount"></span>
+    </div>
+
+    <div class="subject-grid" id="subjects"></div>
+
+    <div class="section-heading">
+      <h2>📄 Study Documents</h2>
+      <span id="documentCount"></span>
+    </div>
+
+    <div class="document-list" id="documents"></div>
+
+  </main>
 </div>
 
 <footer>
@@ -595,29 +514,22 @@ footer {
 </footer>
 
 <div class="viewer" id="viewer">
-
   <div class="viewer-header">
-
-    <h3 id="viewerTitle">PDF Preview</h3>
-
-    <button class="close" id="closeViewer">
-      ✕ Close
-    </button>
-
+    <h3 id="viewerTitle">Document Preview</h3>
+    <button class="close" id="closeViewer">✕ Close</button>
   </div>
-
   <iframe id="pdfFrame"></iframe>
-
 </div>
 
 <script>
 
 // =============================================
-// 1. JSON SECTION - ADD YOUR PDF FILES HERE
+// LIBRARY FILES
+// All documents are in the SAME folder as this HTML.
+// Add your filenames directly here.
 // =============================================
 
 const library = {
-
   subjects: [
 
     {
@@ -625,22 +537,51 @@ const library = {
       name:"DAA",
       icon:"🧮",
       description:"Design and Analysis of Algorithms",
-
       files:[
         {
-          title:"DAA Unit 1 Notes",
+          title:"DAA Important Questions",
+          file:"DAA Important Questions Questions.docx",
+          category:"Important Questions"
+        },
+        {
+          title:"DAA Mid 1",
+          file:"DAA MID - 1.docx",
+          category:"Question Papers"
+        },
+        {
+          title:"DAA Semester PDF",
+          file:"DAA SEM.pdf",
+          category:"Question Papers"
+        },
+        {
+          title:"DAA Assignment 1",
           file:"DAA ass 1.pdf",
+          category:"Assignments"
+        },
+        {
+          title:"DAA Notes",
+          file:"DAA.pdf",
           category:"Notes"
         },
         {
-          title:"DAA Unit 2 Notes",
-          file:"pdfs/DAA_Unit2.pdf",
+          title:"DAA Semester Important Questions and Answers",
+          file:"DAA_SEM_Important_Q_A__b9d5eccb (1).pdf",
+          category:"Important Questions"
+        },
+        {
+          title:"DAA Semester Important Questions and Answers Copy",
+          file:"DAA_SEM_Important_Q_A__b9d5eccb.pdf",
+          category:"Important Questions"
+        },
+        {
+          title:"Dynamic Programming",
+          file:"Dynamic Programming (1).pdf",
           category:"Notes"
         },
         {
-          title:"DAA Syllabus",
-          file:"pdfs/DAA_Syllabus.pdf",
-          category:"Syllabus"
+          title:"B.Tech Model Question Paper DAA",
+          file:"B.TECH MODEL QP DAA-GGUBT-24.doc",
+          category:"Question Papers"
         }
       ]
     },
@@ -650,12 +591,46 @@ const library = {
       name:"ATCD",
       icon:"⚙️",
       description:"Automata Theory and Compiler Design",
-
       files:[
         {
-          title:"ATCD Unit 1 Notes",
-          file:"pdfs/ATCD_Unit1.pdf",
+          title:"ATCD Unit 1",
+          file:"ATCD -1 (1).pdf",
           category:"Notes"
+        },
+        {
+          title:"ATCD Notes",
+          file:"ATCD -1.pdf",
+          category:"Notes"
+        },
+        {
+          title:"ATCD Assignment 5",
+          file:"ATCD Assignment -5.pdf",
+          category:"Assignments"
+        },
+        {
+          title:"ATCD Mid 1 Important Questions DOCX",
+          file:"ATCD Mid -1 Imp Questions.docx",
+          category:"Important Questions"
+        },
+        {
+          title:"ATCD Mid 1 Important Questions PDF",
+          file:"ATCD Mid -1 Imp Questions.pdf",
+          category:"Important Questions"
+        },
+        {
+          title:"ATCD Document",
+          file:"ATCD.docx",
+          category:"Notes"
+        },
+        {
+          title:"ATCD Important 2 Mark Questions",
+          file:"Atcd imp 2mark.pdf",
+          category:"Important Questions"
+        },
+        {
+          title:"ATCD Unit Wise Important Topics",
+          file:"Atcd unit wise imp topic for sem.pdf",
+          category:"Important Questions"
         }
       ]
     },
@@ -665,19 +640,7 @@ const library = {
       name:"ML",
       icon:"🤖",
       description:"Machine Learning",
-
-      files:[
-        {
-          title:"ML Unit 1 Notes",
-          file:"pdfs/ML_Unit1.pdf",
-          category:"Notes"
-        },
-        {
-          title:"ML Unit 2 Notes",
-          file:"pdfs/ML_Unit2.pdf",
-          category:"Notes"
-        }
-      ]
+      files:[]
     },
 
     {
@@ -685,12 +648,16 @@ const library = {
       name:"CN",
       icon:"🌐",
       description:"Computer Networks",
-
       files:[
         {
-          title:"CN Unit 1 Notes",
-          file:"pdfs/CN_Unit1.pdf",
-          category:"Notes"
+          title:"CN Mid 2 LAQs",
+          file:"CN MID-2 LAQS.docx",
+          category:"Important Questions"
+        },
+        {
+          title:"CN Mid 2 Long Answers",
+          file:"CN MID-II long answers.pdf",
+          category:"Important Questions"
         }
       ]
     },
@@ -700,7 +667,6 @@ const library = {
       name:"FCC",
       icon:"💻",
       description:"FCC Study Materials",
-
       files:[]
     },
 
@@ -709,7 +675,6 @@ const library = {
       name:"UHV",
       icon:"🌱",
       description:"Universal Human Values",
-
       files:[]
     },
 
@@ -718,7 +683,6 @@ const library = {
       name:"FS2",
       icon:"📘",
       description:"FS2 Study Materials",
-
       files:[]
     },
 
@@ -727,44 +691,36 @@ const library = {
       name:"DVL",
       icon:"📊",
       description:"DVL Study Materials",
-
       files:[]
     }
 
   ]
-
 };
 
+
 // =============================================
-// 2. APPLICATION VARIABLES
+// APPLICATION VARIABLES
 // =============================================
 
 let selectedSubjects = new Set();
 let activeSubjectCard = null;
-let currentPDF = null;
 
 const subjectsElement = document.getElementById("subjects");
 const documentsElement = document.getElementById("documents");
 const searchInput = document.getElementById("search");
 const categoryFilter = document.getElementById("categoryFilter");
 
-// Convert JSON data into one document list
-
 const allDocuments = library.subjects.flatMap(subject =>
-
   subject.files.map(file => ({
-
     ...file,
     subjectId:subject.id,
     subjectName:subject.name
-
   }))
-
 );
 
-// =============================================
-// 3. DASHBOARD STATISTICS
-// =============================================
+const categoriesUsed = new Set(
+  allDocuments.map(file => file.category)
+);
 
 document.getElementById("totalSubjects").textContent =
   library.subjects.length;
@@ -772,10 +728,12 @@ document.getElementById("totalSubjects").textContent =
 document.getElementById("totalPDFs").textContent =
   allDocuments.length;
 
-document.getElementById("totalCategories").textContent = 5;
+document.getElementById("totalCategories").textContent =
+  categoriesUsed.size;
+
 
 // =============================================
-// 4. CREATE SUBJECT CHECKBOX FILTERS
+// SUBJECT FILTERS
 // =============================================
 
 function createSubjectFilters() {
@@ -783,19 +741,14 @@ function createSubjectFilters() {
   const container = document.getElementById("subjectFilters");
 
   container.innerHTML = library.subjects.map(subject => `
-
     <label class="subject-check">
-
       <input
         type="checkbox"
         class="subject-filter"
         value="${subject.id}"
       >
-
-      ${subject.name}
-
+      ${escapeHTML(subject.name)}
     </label>
-
   `).join("");
 
   container.querySelectorAll(".subject-filter").forEach(box => {
@@ -809,7 +762,6 @@ function createSubjectFilters() {
       }
 
       activeSubjectCard = null;
-
       render();
 
     });
@@ -818,8 +770,9 @@ function createSubjectFilters() {
 
 }
 
+
 // =============================================
-// 5. CREATE SIDEBAR
+// SIDEBAR
 // =============================================
 
 function createSidebar() {
@@ -827,13 +780,9 @@ function createSidebar() {
   const container = document.getElementById("sidebarSubjects");
 
   container.innerHTML = library.subjects.map(subject => `
-
     <button class="nav-item" data-subject="${subject.id}">
-
-      ${subject.icon} ${subject.name}
-
+      ${subject.icon} ${escapeHTML(subject.name)}
     </button>
-
   `).join("");
 
   container.querySelectorAll("button").forEach(button => {
@@ -844,7 +793,6 @@ function createSidebar() {
 
       selectedSubjects.clear();
       selectedSubjects.add(id);
-
       activeSubjectCard = id;
 
       document.querySelectorAll(".subject-filter").forEach(box => {
@@ -852,7 +800,6 @@ function createSidebar() {
       });
 
       categoryFilter.value = "All";
-
       render();
 
       document.getElementById("sidebar").classList.remove("open");
@@ -863,14 +810,14 @@ function createSidebar() {
 
 }
 
-document.getElementById("allNav").addEventListener("click", () => {
+document.getElementById("allNav").addEventListener(
+  "click",
+  clearAllFilters
+);
 
-  clearAllFilters();
-
-});
 
 // =============================================
-// 6. DISPLAY SUBJECT CARDS
+// SUBJECT CARDS
 // =============================================
 
 function renderSubjects() {
@@ -879,12 +826,10 @@ function renderSubjects() {
 
   const filteredSubjects = library.subjects.filter(subject => {
 
-    const subjectFiles = subject.files;
-
     const searchMatch =
       subject.name.toLowerCase().includes(query) ||
       subject.description.toLowerCase().includes(query) ||
-      subjectFiles.some(file =>
+      subject.files.some(file =>
         file.title.toLowerCase().includes(query)
       );
 
@@ -901,29 +846,19 @@ function renderSubjects() {
   });
 
   subjectsElement.innerHTML = filteredSubjects.length
-
     ? filteredSubjects.map(subject => `
-
-        <div class="subject-card
-          ${activeSubjectCard === subject.id ? "selected" : ""}"
-          data-id="${subject.id}">
-
-          <div class="subject-icon">
-            ${subject.icon}
-          </div>
-
-          <h3>${escapeHTML(subject.name)}</h3>
-
-          <p>${escapeHTML(subject.description)}</p>
-
-          <p style="margin-top:10px">
-            ${subject.files.length} PDF(s)
-          </p>
-
-        </div>
-
-      `).join("")
-
+      <div
+        class="subject-card ${activeSubjectCard === subject.id ? "selected" : ""}"
+        data-id="${subject.id}"
+      >
+        <div class="subject-icon">${subject.icon}</div>
+        <h3>${escapeHTML(subject.name)}</h3>
+        <p>${escapeHTML(subject.description)}</p>
+        <p style="margin-top:10px">
+          ${subject.files.length} document(s)
+        </p>
+      </div>
+    `).join("")
     : `<div class="empty">No subjects found.</div>`;
 
   document.getElementById("subjectCount").textContent =
@@ -935,8 +870,18 @@ function renderSubjects() {
 
       const id = card.dataset.id;
 
-      activeSubjectCard =
-        activeSubjectCard === id ? null : id;
+      if (activeSubjectCard === id) {
+        activeSubjectCard = null;
+        selectedSubjects.delete(id);
+      } else {
+        activeSubjectCard = id;
+        selectedSubjects.clear();
+        selectedSubjects.add(id);
+      }
+
+      document.querySelectorAll(".subject-filter").forEach(box => {
+        box.checked = selectedSubjects.has(box.value);
+      });
 
       render();
 
@@ -946,14 +891,14 @@ function renderSubjects() {
 
 }
 
+
 // =============================================
-// 7. DISPLAY PDF DOCUMENTS
+// DOCUMENTS
 // =============================================
 
 function renderDocuments() {
 
   const query = searchInput.value.toLowerCase();
-
   const category = categoryFilter.value;
 
   const filteredPDFs = allDocuments.filter(pdf => {
@@ -972,86 +917,84 @@ function renderDocuments() {
 
     const searchMatch =
       pdf.title.toLowerCase().includes(query) ||
+      pdf.file.toLowerCase().includes(query) ||
       pdf.subjectName.toLowerCase().includes(query) ||
       pdf.category.toLowerCase().includes(query);
 
     return subjectMatch &&
-      cardMatch &&
-      categoryMatch &&
-      searchMatch;
+           cardMatch &&
+           categoryMatch &&
+           searchMatch;
 
   });
 
   document.getElementById("documentCount").textContent =
-    filteredPDFs.length + " PDFs";
+    filteredPDFs.length + " documents";
 
   documentsElement.innerHTML = filteredPDFs.length
+    ? filteredPDFs.map((pdf,index) => {
 
-    ? filteredPDFs.map((pdf,index) => `
+        const extension = pdf.file.split(".").pop().toUpperCase();
+        const isPDF = extension === "PDF";
 
-        <div class="document">
+        return `
+          <div class="document">
 
-          <div class="pdf-icon">PDF</div>
+            <div class="file-icon">
+              ${escapeHTML(extension)}
+            </div>
 
-          <div class="doc-info">
+            <div class="doc-info">
 
-            <h3>${escapeHTML(pdf.title)}</h3>
+              <h3>${escapeHTML(pdf.title)}</h3>
 
-            <p>
-              Subject: ${escapeHTML(pdf.subjectName)}
-              <br>
-              Category: ${escapeHTML(pdf.category)}
-            </p>
+              <p>
+                Subject: ${escapeHTML(pdf.subjectName)}<br>
+                Category: ${escapeHTML(pdf.category)}<br>
+                File: ${escapeHTML(pdf.file)}
+              </p>
+
+            </div>
+
+            <div class="doc-actions">
+
+              ${isPDF ? `
+                <button
+                  class="action primary"
+                  data-action="preview"
+                  data-index="${index}"
+                >
+                  Preview
+                </button>
+              ` : ""}
+
+              <button
+                class="action"
+                data-action="open"
+                data-index="${index}"
+              >
+                Open
+              </button>
+
+              <button
+                class="action"
+                data-action="download"
+                data-index="${index}"
+              >
+                Download
+              </button>
+
+            </div>
 
           </div>
+        `;
 
-          <div class="doc-actions">
-
-            <button
-              class="action primary"
-              data-action="preview"
-              data-index="${index}">
-
-              Preview
-
-            </button>
-
-            <button
-              class="action"
-              data-action="open"
-              data-index="${index}">
-
-              Open
-
-            </button>
-
-            <button
-              class="action"
-              data-action="download"
-              data-index="${index}">
-
-              Download
-
-            </button>
-
-          </div>
-
-        </div>
-
-      `).join("")
-
+      }).join("")
     : `
-
       <div class="empty">
-
-        <h3>No PDFs found 📂</h3>
-
-        <p>
-          There are no PDFs matching your current filters.
-        </p>
-
+        <h3>No documents found 📂</h3>
+        <p>No documents match your current filters.</p>
       </div>
-
     `;
 
   documentsElement.querySelectorAll("[data-action]").forEach(button => {
@@ -1067,7 +1010,11 @@ function renderDocuments() {
       }
 
       if (button.dataset.action === "open") {
-        window.open(pdf.file,"_blank","noopener");
+        window.open(
+          encodeURI(pdf.file),
+          "_blank",
+          "noopener"
+        );
       }
 
       if (button.dataset.action === "download") {
@@ -1080,8 +1027,9 @@ function renderDocuments() {
 
 }
 
+
 // =============================================
-// 8. PDF PREVIEW
+// PDF PREVIEW
 // =============================================
 
 function previewPDF(pdf) {
@@ -1099,13 +1047,13 @@ function previewPDF(pdf) {
 document.getElementById("closeViewer").addEventListener("click", () => {
 
   document.getElementById("viewer").classList.remove("show");
-
   document.getElementById("pdfFrame").src = "";
 
 });
 
+
 // =============================================
-// 9. PDF DOWNLOAD
+// DOWNLOAD FILE
 // =============================================
 
 function downloadPDF(pdf) {
@@ -1113,37 +1061,31 @@ function downloadPDF(pdf) {
   const link = document.createElement("a");
 
   link.href = encodeURI(pdf.file);
-
-  link.download = pdf.file.split("/").pop();
+  link.download = pdf.file;
 
   document.body.appendChild(link);
-
   link.click();
-
   link.remove();
 
 }
 
+
 // =============================================
-// 10. SEARCH
+// SEARCH AND CATEGORY FILTER
 // =============================================
 
 searchInput.addEventListener("input", render);
 
-// =============================================
-// 11. CATEGORY FILTER
-// =============================================
-
 categoryFilter.addEventListener("change", render);
 
+
 // =============================================
-// 12. CLEAR ALL FILTERS
+// CLEAR FILTERS
 // =============================================
 
 function clearAllFilters() {
 
   selectedSubjects.clear();
-
   activeSubjectCard = null;
 
   document.querySelectorAll(".subject-filter").forEach(box => {
@@ -1151,7 +1093,6 @@ function clearAllFilters() {
   });
 
   searchInput.value = "";
-
   categoryFilter.value = "All";
 
   document.querySelectorAll(".nav-item").forEach(button => {
@@ -1164,10 +1105,14 @@ function clearAllFilters() {
 
 }
 
-document.getElementById("clearFilters").addEventListener("click",clearAllFilters);
+document.getElementById("clearFilters").addEventListener(
+  "click",
+  clearAllFilters
+);
+
 
 // =============================================
-// 13. DARK / LIGHT MODE
+// DARK / LIGHT MODE
 // =============================================
 
 document.getElementById("themeBtn").addEventListener("click", () => {
@@ -1181,8 +1126,9 @@ document.getElementById("themeBtn").addEventListener("click", () => {
 
 });
 
+
 // =============================================
-// 14. MOBILE MENU
+// MOBILE MENU
 // =============================================
 
 document.getElementById("menuBtn").addEventListener("click", () => {
@@ -1191,44 +1137,35 @@ document.getElementById("menuBtn").addEventListener("click", () => {
 
 });
 
+
 // =============================================
-// 15. HTML SAFETY
+// HTML SAFETY
 // =============================================
 
 function escapeHTML(value) {
 
   return String(value).replace(/[&<>"']/g, char => ({
-
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#039;"
-
   })[char]);
 
 }
 
+
 // =============================================
-// 16. MAIN RENDER
+// START WEBSITE
 // =============================================
 
 function render() {
-
   renderSubjects();
-
   renderDocuments();
-
 }
 
-// =============================================
-// 17. START WEBSITE
-// =============================================
-
 createSubjectFilters();
-
 createSidebar();
-
 render();
 
 </script>
