@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,7 +33,6 @@ body {
 }
 button,input,select { font:inherit; }
 button { cursor:pointer; }
-
 .app { min-height:100vh; }
 
 header {
@@ -108,6 +108,7 @@ header {
 }
 .welcome h1 { font-size:30px; margin-bottom:10px; }
 .welcome p { opacity:.85; line-height:1.6; }
+
 .stats {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -392,7 +393,6 @@ footer {
 
 </div>
 
-<!-- PDF VIEWER -->
 <div class="viewer" id="viewer">
   <div class="viewer-header">
     <h3 id="viewerTitle">PDF Preview</h3>
@@ -411,139 +411,70 @@ footer {
 // ====================================
 
 const library = {
-
   semesters: [
-
     {
-      id: "2-1",
-      name: "2-1 Semester",
-
+      id: "my-subjects",
+      name: "My Subjects",
       subjects: [
-
         {
-          id: "dbms",
-          name: "Database Management System",
-          icon: "🗄️",
-          description: "DBMS Study Materials",
-
-          files: [
-
-            {
-              title: "DBMS Complete Syllabus",
-              category: "Syllabus",
-              file: "pdfs/dbms-syllabus.pdf"
-            },
-
-            {
-              title: "DBMS Unit 1 Notes",
-              category: "Notes",
-              file: "pdfs/dbms-unit-1.pdf"
-            },
-
-            {
-              title: "DBMS Unit 2 Notes",
-              category: "Notes",
-              file: "pdfs/dbms-unit-2.pdf"
-            },
-
-            {
-              title: "DBMS Previous Question Paper",
-              category: "Question Papers",
-              file: "pdfs/dbms-question-paper.pdf"
-            }
-
-          ]
+          id: "daa",
+          name: "DAA",
+          icon: "🧮",
+          description: "Design and Analysis of Algorithms",
+          files: []
         },
-
         {
-          id: "ai",
-          name: "Artificial Intelligence",
+          id: "atcd",
+          name: "ATCD",
+          icon: "⚙️",
+          description: "ATCD Study Materials",
+          files: []
+        },
+        {
+          id: "ml",
+          name: "ML",
           icon: "🤖",
-          description: "AI Learning Resources",
-
-          files: [
-
-            {
-              title: "AI Complete Syllabus",
-              category: "Syllabus",
-              file: "pdfs/ai-syllabus.pdf"
-            },
-
-            {
-              title: "AI Unit 1 Notes",
-              category: "Notes",
-              file: "pdfs/ai-unit-1.pdf"
-            },
-
-            {
-              title: "AI Lab Manual",
-              category: "Lab Manuals",
-              file: "pdfs/ai-lab-manual.pdf"
-            }
-
-          ]
+          description: "Machine Learning",
+          files: []
         },
-
         {
-          id: "os",
-          name: "Operating Systems",
+          id: "cn",
+          name: "CN",
+          icon: "🌐",
+          description: "Computer Networks",
+          files: []
+        },
+        {
+          id: "fcc",
+          name: "FCC",
           icon: "💻",
-          description: "OS Study Resources",
-
-          files: [
-
-            {
-              title: "OS Syllabus",
-              category: "Syllabus",
-              file: "pdfs/os-syllabus.pdf"
-            },
-
-            {
-              title: "OS Complete Notes",
-              category: "Notes",
-              file: "pdfs/os-notes.pdf"
-            }
-
-          ]
-        }
-
-      ]
-    },
-
-    {
-      id: "2-2",
-      name: "2-2 Semester",
-
-      subjects: [
-
+          description: "FCC Study Materials",
+          files: []
+        },
         {
-          id: "python",
-          name: "Python Programming",
-          icon: "🐍",
-          description: "Python Study Resources",
-
-          files: [
-
-            {
-              title: "Python Syllabus",
-              category: "Syllabus",
-              file: "pdfs/python-syllabus.pdf"
-            },
-
-            {
-              title: "Python Complete Notes",
-              category: "Notes",
-              file: "pdfs/python-notes.pdf"
-            }
-
-          ]
+          id: "uhv",
+          name: "UHV",
+          icon: "🌱",
+          description: "Universal Human Values",
+          files: []
+        },
+        {
+          id: "fs2",
+          name: "FS2",
+          icon: "📘",
+          description: "FS2 Study Materials",
+          files: []
+        },
+        {
+          id: "dvl",
+          name: "DVL",
+          icon: "📊",
+          description: "DVL Study Materials",
+          files: []
         }
-
       ]
     }
-
   ]
-
 };
 
 // ====================================
@@ -769,7 +700,7 @@ function renderDocuments() {
 
     `).join("")
     : `<div class="empty">
-        No documents found. Add PDFs in the JSON section.
+        No documents added yet. Add PDF entries to the files array for this subject in the JSON section.
        </div>`;
 
   documentsElement.querySelectorAll("[data-action]")
