@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyVault | Academic Library</title>
+
+<style>
+:root {
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#788398;
+  --primary:#6655e8;
+  --border:#e8ebf2;
+  --soft:#f0efff;
+}
+body.dark {
+  --bg:#101522;
+  --card:#192235;
+  --text:#f3f5fb;
+  --muted:#a0aac0;
+  --border:#2b3850;
+  --soft:#29264c;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  transition:.25s;
+}
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+
+.app { min-height:100vh; }
+
+header {
+  height:72px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {
+  font-size:22px;
+  font-weight:800;
+  color:var(--primary);
+}
+.header-right { display:flex; gap:12px; align-items:center; }
+.theme-btn,.menu-btn {
+  background:var(--soft);
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  color:var(--text);
+}
+.menu-btn { display:none; }
+
+.layout {
+  display:grid;
+  grid-template-columns:245px 1fr;
+  max-width:1500px;
+  margin:auto;
+}
+.sidebar {
+  padding:30px 20px;
+  min-height:calc(100vh - 72px);
+  border-right:1px solid var(--border);
+}
+.side-title {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  margin:25px 10px 12px;
+}
+.nav-item {
+  width:100%;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-align:left;
+  padding:13px;
+  margin-bottom:5px;
+  color:var(--muted);
+  background:none;
+  border:0;
+  border-radius:10px;
+}
+.nav-item.active,.nav-item:hover {
+  color:var(--primary);
+  background:var(--soft);
+}
+.main { padding:35px; min-width:0; }
+
+.welcome {
+  background:linear-gradient(120deg,#6255df,#9382f4);
+  color:white;
+  border-radius:20px;
+  padding:35px;
+  margin-bottom:28px;
+}
+.welcome h1 { font-size:30px; margin-bottom:10px; }
+.welcome p { opacity:.85; line-height:1.6; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:30px;
+}
+.stat {
+  background:var(--card);
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.stat strong { display:block; font-size:25px; margin-bottom:5px; }
+.stat span { color:var(--muted); font-size:13px; }
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:18px;
+}
+.section-heading h2 { font-size:21px; }
+
+.search-row {
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+}
+.search {
+  flex:1;
+  padding:14px 16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:12px;
+  outline:none;
+  min-width:0;
+}
+.search:focus { border-color:var(--primary); }
+.filter {
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:12px;
+  padding:12px;
+}
+
+.subject-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:16px;
+  margin-bottom:35px;
+}
+.subject-card {
+  background:var(--card);
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+.subject-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--primary);
+}
+.subject-icon {
+  width:45px;
+  height:45px;
+  border-radius:12px;
+  background:var(--soft);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  margin-bottom:15px;
+}
+.subject-card h3 { font-size:16px; margin-bottom:7px; }
+.subject-card p { font-size:12px; color:var(--muted); }
+
+.document-list {
+  display:grid;
+  gap:12px;
+}
+.document {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:13px;
+}
+.pdf-icon {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  background:#fff0f0;
+  color:#e14c55;
+  border-radius:10px;
+  font-weight:800;
+  font-size:13px;
+  flex-shrink:0;
+}
+.doc-info { flex:1; min-width:0; }
+.doc-info h3 {
+  font-size:14px;
+  margin-bottom:6px;
+  overflow-wrap:anywhere;
+}
+.doc-info p { color:var(--muted); font-size:12px; }
+.doc-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.action {
+  border:0;
+  border-radius:8px;
+  padding:9px 13px;
+  background:var(--soft);
+  color:var(--primary);
+  font-size:12px;
+  font-weight:700;
+}
+.action.primary { background:var(--primary); color:white; }
+
+.empty {
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+  background:var(--card);
+  border-radius:15px;
+}
+.viewer {
+  position:fixed;
+  inset:0;
+  background:#000b;
+  display:none;
+  z-index:50;
+  padding:3vh 3vw;
+}
+.viewer.show { display:flex; flex-direction:column; }
+.viewer-header {
+  background:var(--card);
+  padding:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  border-radius:12px 12px 0 0;
+}
+.viewer-header h3 {
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.viewer iframe {
+  width:100%;
+  flex:1;
+  border:0;
+  background:white;
+}
+.close {
+  background:#e14c55;
+  color:white;
+  border:0;
+  padding:9px 14px;
+  border-radius:8px;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+  font-size:12px;
+}
+
+@media(max-width:750px) {
+  .layout { display:block; }
+  .sidebar {
+    display:none;
+    min-height:auto;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:15px;
+  }
+  .sidebar.open { display:block; }
+  .main { padding:20px 15px; }
+  .menu-btn { display:block; }
+  .welcome { padding:25px 20px; }
+  .welcome h1 { font-size:24px; }
+  .stats { grid-template-columns:1fr 1fr; }
+  .section-heading { align-items:flex-start; }
+  .document { flex-wrap:wrap; }
+  .doc-actions { width:100%; padding-left:60px; }
+  .search-row { flex-wrap:wrap; }
+  .search { width:100%; flex:auto; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">📚 StudyVault</div>
+  <div class="header-right">
+    <button class="theme-btn" id="themeBtn">🌙 Theme</button>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-title">LIBRARY</div>
+  <button class="nav-item active" data-category="All">🏠 All Materials</button>
+  <button class="nav-item" data-category="Syllabus">📘 Syllabus</button>
+  <button class="nav-item" data-category="Notes">📝 Notes</button>
+  <button class="nav-item" data-category="Question Papers">📄 Question Papers</button>
+  <button class="nav-item" data-category="Lab Manuals">🧪 Lab Manuals</button>
+  <button class="nav-item" data-category="Others">📂 Others</button>
+
+  <div class="side-title">SEMESTERS</div>
+  <div id="semesterNav"></div>
+</aside>
+
+<main class="main">
+
+<section class="welcome">
+  <h1>Your Academic Library 🚀</h1>
+  <p>All your syllabus, notes, question papers and study resources in one place.</p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong id="totalSubjects">0</strong>
+    <span>Total Subjects</span>
+  </div>
+  <div class="stat">
+    <strong id="totalPDFs">0</strong>
+    <span>Total Documents</span>
+  </div>
+  <div class="stat">
+    <strong id="totalSemesters">0</strong>
+    <span>Semesters</span>
+  </div>
+</section>
+
+<div class="section-heading">
+  <h2>Find Study Materials</h2>
+</div>
+
+<div class="search-row">
+  <input class="search" id="search"
+    placeholder="🔍 Search subject, PDF or semester...">
+
+  <select class="filter" id="categoryFilter">
+    <option value="All">All Categories</option>
+    <option value="Syllabus">Syllabus</option>
+    <option value="Notes">Notes</option>
+    <option value="Question Papers">Question Papers</option>
+    <option value="Lab Manuals">Lab Manuals</option>
+    <option value="Others">Others</option>
+  </select>
+</div>
+
+<div class="section-heading">
+  <h2>📚 Subjects</h2>
+  <span id="subjectCount"></span>
+</div>
+
+<div class="subject-grid" id="subjects"></div>
+
+<div class="section-heading">
+  <h2 id="documentTitle">📄 All Documents</h2>
+</div>
+
+<div class="document-list" id="documents"></div>
+
+</main>
+</div>
+
+<footer>
+  StudyVault © 2026 | Your Personal Academic Library
+</footer>
+
+</div>
+
+<!-- PDF VIEWER -->
+<div class="viewer" id="viewer">
+  <div class="viewer-header">
+    <h3 id="viewerTitle">PDF Preview</h3>
+    <div style="display:flex;gap:8px">
+      <button class="action" id="openExternal">Open ↗</button>
+      <button class="close" id="closeViewer">✕ Close</button>
+    </div>
+  </div>
+  <iframe id="pdfFrame"></iframe>
+</div>
+
+<script>
+
+// ====================================
+// 1. ADD YOUR PDF FILES HERE USING JSON
+// ====================================
+
+const library = {
+
+  semesters: [
+
+    {
+      id: "2-1",
+      name: "2-1 Semester",
+
+      subjects: [
+
+        {
+          id: "dbms",
+          name: "Database Management System",
+          icon: "🗄️",
+          description: "DBMS Study Materials",
+
+          files: [
+
+            {
+              title: "DBMS Complete Syllabus",
+              category: "Syllabus",
+              file: "pdfs/dbms-syllabus.pdf"
+            },
+
+            {
+              title: "DBMS Unit 1 Notes",
+              category: "Notes",
+              file: "pdfs/dbms-unit-1.pdf"
+            },
+
+            {
+              title: "DBMS Unit 2 Notes",
+              category: "Notes",
+              file: "pdfs/dbms-unit-2.pdf"
+            },
+
+            {
+              title: "DBMS Previous Question Paper",
+              category: "Question Papers",
+              file: "pdfs/dbms-question-paper.pdf"
+            }
+
+          ]
+        },
+
+        {
+          id: "ai",
+          name: "Artificial Intelligence",
+          icon: "🤖",
+          description: "AI Learning Resources",
+
+          files: [
+
+            {
+              title: "AI Complete Syllabus",
+              category: "Syllabus",
+              file: "pdfs/ai-syllabus.pdf"
+            },
+
+            {
+              title: "AI Unit 1 Notes",
+              category: "Notes",
+              file: "pdfs/ai-unit-1.pdf"
+            },
+
+            {
+              title: "AI Lab Manual",
+              category: "Lab Manuals",
+              file: "pdfs/ai-lab-manual.pdf"
+            }
+
+          ]
+        },
+
+        {
+          id: "os",
+          name: "Operating Systems",
+          icon: "💻",
+          description: "OS Study Resources",
+
+          files: [
+
+            {
+              title: "OS Syllabus",
+              category: "Syllabus",
+              file: "pdfs/os-syllabus.pdf"
+            },
+
+            {
+              title: "OS Complete Notes",
+              category: "Notes",
+              file: "pdfs/os-notes.pdf"
+            }
+
+          ]
+        }
+
+      ]
+    },
+
+    {
+      id: "2-2",
+      name: "2-2 Semester",
+
+      subjects: [
+
+        {
+          id: "python",
+          name: "Python Programming",
+          icon: "🐍",
+          description: "Python Study Resources",
+
+          files: [
+
+            {
+              title: "Python Syllabus",
+              category: "Syllabus",
+              file: "pdfs/python-syllabus.pdf"
+            },
+
+            {
+              title: "Python Complete Notes",
+              category: "Notes",
+              file: "pdfs/python-notes.pdf"
+            }
+
+          ]
+        }
+
+      ]
+    }
+
+  ]
+
+};
+
+// ====================================
+// 2. WEBSITE LOGIC
+// ====================================
+
+const subjectsElement = document.getElementById("subjects");
+const documentsElement = document.getElementById("documents");
+const searchInput = document.getElementById("search");
+const categoryFilter = document.getElementById("categoryFilter");
+
+let selectedSubject = null;
+let selectedSemester = "All";
+let selectedCategory = "All";
+let currentPDF = "";
+
+const allSubjects = library.semesters.flatMap(semester =>
+  semester.subjects.map(subject => ({
+    ...subject,
+    semester: semester.id,
+    semesterName: semester.name
+  }))
+);
+
+const allDocuments = allSubjects.flatMap(subject =>
+  subject.files.map(file => ({
+    ...file,
+    subjectName: subject.name,
+    subjectId: subject.id,
+    semester: subject.semester,
+    semesterName: subject.semesterName
+  }))
+);
+
+// ====================================
+// 3. DASHBOARD STATISTICS
+// ====================================
+
+document.getElementById("totalSubjects").textContent =
+  allSubjects.length;
+
+document.getElementById("totalPDFs").textContent =
+  allDocuments.length;
+
+document.getElementById("totalSemesters").textContent =
+  library.semesters.length;
+
+// ====================================
+// 4. SEMESTER SIDEBAR
+// ====================================
+
+const semesterNav = document.getElementById("semesterNav");
+
+semesterNav.innerHTML = library.semesters.map(semester => `
+  <button class="nav-item semester-btn"
+    data-semester="${semester.id}">
+    📁 ${semester.name}
+  </button>
+`).join("");
+
+document.querySelectorAll(".nav-item").forEach(button => {
+  button.addEventListener("click", () => {
+
+    if (button.dataset.category) {
+      selectedCategory = button.dataset.category;
+      selectedSemester = "All";
+      selectedSubject = null;
+      categoryFilter.value = selectedCategory;
+    }
+
+    if (button.dataset.semester) {
+      selectedSemester = button.dataset.semester;
+      selectedCategory = "All";
+      selectedSubject = null;
+      categoryFilter.value = "All";
+    }
+
+    document.querySelectorAll(".nav-item")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    render();
+  });
+});
+
+// ====================================
+// 5. RENDER SUBJECTS
+// ====================================
+
+function renderSubjects() {
+
+  const query = searchInput.value.toLowerCase();
+
+  const filtered = allSubjects.filter(subject => {
+
+    const semesterMatch =
+      selectedSemester === "All" ||
+      subject.semester === selectedSemester;
+
+    const subjectMatch =
+      !selectedSubject ||
+      selectedSubject === subject.id;
+
+    const searchMatch =
+      subject.name.toLowerCase().includes(query) ||
+      subject.files.some(file =>
+        file.title.toLowerCase().includes(query)
+      );
+
+    return semesterMatch && subjectMatch && searchMatch;
+  });
+
+  subjectsElement.innerHTML = filtered.length
+    ? filtered.map(subject => `
+      <div class="subject-card"
+        data-id="${subject.id}">
+
+        <div class="subject-icon">${subject.icon}</div>
+
+        <h3>${escapeHTML(subject.name)}</h3>
+
+        <p>${subject.semesterName}</p>
+
+        <p style="margin-top:10px">
+          ${subject.files.length} Documents
+        </p>
+
+      </div>
+    `).join("")
+    : `<div class="empty">No subjects found.</div>`;
+
+  document.getElementById("subjectCount").textContent =
+    `${filtered.length} subjects`;
+
+  subjectsElement.querySelectorAll(".subject-card")
+    .forEach(card => {
+
+      card.addEventListener("click", () => {
+
+        selectedSubject =
+          selectedSubject === card.dataset.id
+            ? null
+            : card.dataset.id;
+
+        render();
+      });
+    });
+}
+
+// ====================================
+// 6. RENDER DOCUMENTS
+// ====================================
+
+function renderDocuments() {
+
+  const query = searchInput.value.toLowerCase();
+
+  let filtered = allDocuments.filter(doc => {
+
+    const subjectMatch =
+      !selectedSubject ||
+      doc.subjectId === selectedSubject;
+
+    const semesterMatch =
+      selectedSemester === "All" ||
+      doc.semester === selectedSemester;
+
+    const categoryMatch =
+      selectedCategory === "All" ||
+      doc.category === selectedCategory;
+
+    const searchMatch =
+      doc.title.toLowerCase().includes(query) ||
+      doc.subjectName.toLowerCase().includes(query);
+
+    return subjectMatch &&
+      semesterMatch &&
+      categoryMatch &&
+      searchMatch;
+  });
+
+  document.getElementById("documentTitle").textContent =
+    selectedSubject
+      ? "📄 Subject Documents"
+      : "📄 All Documents";
+
+  documentsElement.innerHTML = filtered.length
+    ? filtered.map((doc, index) => `
+
+      <div class="document">
+
+        <div class="pdf-icon">PDF</div>
+
+        <div class="doc-info">
+
+          <h3>${escapeHTML(doc.title)}</h3>
+
+          <p>
+            ${escapeHTML(doc.subjectName)}
+            · ${escapeHTML(doc.semesterName)}
+            · ${escapeHTML(doc.category)}
+          </p>
+
+        </div>
+
+        <div class="doc-actions">
+
+          <button class="action primary"
+            data-action="view"
+            data-index="${index}">
+            Preview
+          </button>
+
+          <button class="action"
+            data-action="download"
+            data-index="${index}">
+            Download
+          </button>
+
+        </div>
+
+      </div>
+
+    `).join("")
+    : `<div class="empty">
+        No documents found. Add PDFs in the JSON section.
+       </div>`;
+
+  documentsElement.querySelectorAll("[data-action]")
+    .forEach(button => {
+
+      const doc = filtered[Number(button.dataset.index)];
+
+      button.addEventListener("click", () => {
+
+        if (button.dataset.action === "view") {
+          openPDF(doc);
+        } else {
+          downloadPDF(doc);
+        }
+
+      });
+
+    });
+}
+
+// ====================================
+// 7. PDF PREVIEW
+// ====================================
+
+function openPDF(doc) {
+
+  currentPDF = doc.file;
+
+  document.getElementById("viewerTitle").textContent =
+    doc.title;
+
+  document.getElementById("pdfFrame").src =
+    encodeURI(doc.file);
+
+  document.getElementById("viewer").classList.add("show");
+
+}
+
+document.getElementById("closeViewer").onclick = () => {
+
+  document.getElementById("viewer").classList.remove("show");
+
+  document.getElementById("pdfFrame").src = "";
+
+};
+
+document.getElementById("openExternal").onclick = () => {
+
+  if (currentPDF) {
+    window.open(currentPDF, "_blank", "noopener");
+  }
+
+};
+
+function downloadPDF(doc) {
+
+  const link = document.createElement("a");
+
+  link.href = encodeURI(doc.file);
+  link.download = doc.file.split("/").pop();
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+}
+
+// ====================================
+// 8. SEARCH AND FILTER
+// ====================================
+
+searchInput.addEventListener("input", render);
+
+categoryFilter.addEventListener("change", () => {
+
+  selectedCategory = categoryFilter.value;
+  selectedSubject = null;
+  render();
+
+});
+
+// ====================================
+// 9. DARK / LIGHT THEME
+// ====================================
+
+document.getElementById("themeBtn").onclick = () => {
+
+  document.body.classList.toggle("dark");
+
+  document.getElementById("themeBtn").textContent =
+    document.body.classList.contains("dark")
+      ? "☀️ Theme"
+      : "🌙 Theme";
+
+};
+
+// ====================================
+// 10. MOBILE SIDEBAR
+// ====================================
+
+document.getElementById("menuBtn").onclick = () => {
+
+  document.getElementById("sidebar")
+    .classList.toggle("open");
+
+};
+
+// ====================================
+// 11. HTML SAFETY
+// ====================================
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+
+}
+
+// ====================================
+// 12. MAIN RENDER
+// ====================================
+
+function render() {
+  renderSubjects();
+  renderDocuments();
+}
+
+render();
+
+</script>
+</body>
+</html>
