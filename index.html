@@ -1,160 +1,534 @@
 
-/* =====================================
-   INSTAGRAM COMMUNITY SECTION
-===================================== */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyVault | Academic Library Hub</title>
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+<style>
+:root{
+  --bg:#f4f6fc;--card:#fff;--text:#172033;--muted:#788398;
+  --primary:#6655e8;--border:#e7eaf2;--soft:#f0efff;
+  --shadow:0 8px 28px rgba(32,42,75,.07)
+}
+body.dark{
+  --bg:#101522;--card:#192235;--text:#f3f5fb;--muted:#a0aac0;
+  --border:#2b3850;--soft:#29264c;--shadow:0 8px 28px rgba(0,0,0,.18)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer}
+header{min-height:70px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:850;color:var(--primary);letter-spacing:-.5px}
+.header-right{display:flex;gap:10px}
+.theme-btn,.menu-btn{background:var(--soft);border:0;border-radius:10px;padding:10px 14px;color:var(--text)}
+.menu-btn{display:none}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1500px;margin:auto}
+.sidebar{padding:25px 18px;min-height:calc(100vh - 70px);border-right:1px solid var(--border)}
+.side-title{color:var(--muted);font-size:11px;font-weight:bold;letter-spacing:1.2px;margin:20px 10px 12px}
+.nav-item{width:100%;display:block;text-align:left;padding:12px;margin-bottom:5px;color:var(--muted);background:none;border:0;border-radius:10px}
+.nav-item.active,.nav-item:hover{color:var(--primary);background:var(--soft)}
+.main{padding:30px;min-width:0}
+.welcome{background:linear-gradient(120deg,#5145cd,#8b78f4 65%,#b18af7);color:white;border-radius:20px;padding:34px;margin-bottom:25px;box-shadow:0 14px 35px rgba(102,85,232,.2)}
+.welcome h1{font-size:29px;margin-bottom:8px}.welcome p{opacity:.93}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:28px}
+.stat{background:var(--card);padding:20px;border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:25px;margin-bottom:3px}.stat span{color:var(--muted);font-size:13px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:27px 0 15px}
+.section-heading h2{font-size:20px}
+.search{width:100%;padding:14px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:11px;outline:none;margin-bottom:15px}
+.search:focus{border-color:var(--primary)}
+.filters{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:22px}
+.filters h3{font-size:14px;margin-bottom:13px}.subject-filters{display:flex;flex-wrap:wrap;gap:9px}
+.subject-check{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px;cursor:pointer}
+.subject-check:has(input:checked){color:var(--primary);background:var(--soft);border-color:var(--primary)}
+.subject-check input{accent-color:var(--primary)}
+.filter-bottom{display:flex;align-items:center;gap:10px;margin-top:15px;flex-wrap:wrap}
+.filter-bottom select{padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px}
+.clear-btn{border:0;background:var(--soft);color:var(--primary);padding:10px 13px;border-radius:8px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:15px;margin-bottom:25px}
+.subject-card{background:var(--card);padding:20px;border:1px solid var(--border);border-radius:15px;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;box-shadow:var(--shadow)}
+.subject-card:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 12px 28px rgba(102,85,232,.13)}
+.subject-card.selected{border:2px solid var(--primary);background:var(--soft)}
+.subject-icon{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;margin-bottom:13px}
+.subject-card h3{font-size:16px;margin-bottom:5px}.subject-card p{font-size:12px;color:var(--muted)}
+.subject-count{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:20px;background:var(--soft);color:var(--primary);font-size:11px;font-weight:700}
+.document-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+.document{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--border);padding:16px;border-radius:14px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.document:hover{transform:translateY(-3px);border-color:#a99ef7}
+.doc-top{display:flex;gap:12px;align-items:flex-start}
+.file-icon{width:43px;height:43px;display:grid;place-items:center;background:#fff0f0;color:#d94b59;border-radius:11px;font-weight:800;flex-shrink:0;font-size:10px}
+.doc-info{flex:1;min-width:0}.doc-info h3{font-size:14px;margin-bottom:5px;overflow-wrap:anywhere}.doc-info p{color:var(--muted);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.doc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.action{border:0;border-radius:8px;padding:9px 12px;background:var(--soft);color:var(--primary);font-size:12px;font-weight:700}
+.action.primary{background:var(--primary);color:white}
+.empty{padding:35px;text-align:center;color:var(--muted);background:var(--card);border-radius:13px;line-height:1.6;grid-column:1/-1}
+.community{margin-top:55px;padding:30px;border-radius:22px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.community:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045)}
+.community-heading{text-align:center;margin:3px auto 26px;max-width:700px}
+.community-kicker{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#b04ac2;margin-bottom:8px}
+.community-heading h2{font-size:clamp(24px,4vw,34px);margin-bottom:8px;letter-spacing:-.7px}
+.community-heading p{color:var(--muted);font-size:14px}
+.instagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.insta-card{position:relative;isolation:isolate;padding:2px;border-radius:18px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);transition:transform .25s,box-shadow .25s}
+.insta-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px rgba(205,56,126,.2)}
+.insta-inner{height:100%;min-height:265px;background:var(--card);border-radius:16px;padding:22px 17px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.avatar{width:76px;height:76px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);margin-bottom:13px}
+.avatar span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--primary);font-size:25px;font-weight:800;border:3px solid var(--card)}
+.insta-name{font-size:16px;font-weight:800;margin-bottom:2px}
+.insta-handle{font-size:12px;color:var(--muted);margin-bottom:9px}
+.insta-bio{font-size:12px;color:var(--muted);min-height:38px;margin-bottom:17px}
+.follow-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;border-radius:10px;text-decoration:none;color:#fff;font-size:12px;font-weight:800;background:linear-gradient(110deg,#833ab4,#e1306c,#f77737);transition:filter .2s,transform .2s}
+.follow-btn:hover{filter:brightness(1.08);transform:scale(1.025)}
+.insta-icon{width:17px;height:17px;fill:currentColor}
+.viewer{position:fixed;inset:0;background:#000d;display:none;z-index:50;padding:3vh 3vw}
+.viewer.show{display:flex;flex-direction:column}
+.viewer-header{background:var(--card);color:var(--text);padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:10px 10px 0 0}
+.viewer-header h3{font-size:14px;overflow-wrap:anywhere}
+.close{background:#e14c55;color:white;border:0;padding:9px 13px;border-radius:8px}
+.preview-content{flex:1;min-height:0;overflow:auto;background:white;color:#222}
+.preview-content iframe{width:100%;height:100%;min-height:70vh;border:0}
+.preview-content .docx-content{max-width:900px;margin:25px auto;padding:30px;line-height:1.65;overflow-wrap:anywhere}
+.preview-content .docx-content img{max-width:100%}
+.preview-message{padding:30px;line-height:1.7}.preview-message a{color:#5544dd}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:750px){
+ .layout{display:block}.sidebar{display:none;min-height:auto;border-right:0;border-bottom:1px solid var(--border)}
+ .sidebar.open{display:block}.main{padding:18px 13px}.menu-btn{display:block}
+ .welcome{padding:25px 19px}.welcome h1{font-size:23px}.stats{grid-template-columns:1fr 1fr}
+ .community{padding:22px 14px}.document-list{grid-template-columns:1fr}.viewer{padding:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">📚 StudyVault</div>
+  <div class="header-right">
+    <button class="theme-btn" id="themeBtn">🌙 Theme</button>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
 
-.community-section {
-  margin-top: 45px;
-  padding: 30px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="side-title">LIBRARY</div>
+  <button class="nav-item active" id="allNav">🏠 All Materials</button>
+  <div class="side-title">MY SUBJECTS</div>
+  <div id="sidebarSubjects"></div>
+</aside>
+
+<main class="main">
+  <section class="welcome">
+    <h1>Your Academic Library 🚀</h1>
+    <p>All your study materials, notes and documents in one place.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><strong id="totalSubjects">8</strong><span>Total Subjects</span></div>
+    <div class="stat"><strong id="totalFiles">0</strong><span>Total Documents</span></div>
+    <div class="stat"><strong id="totalCategories">0</strong><span>Categories Used</span></div>
+  </section>
+
+  <div class="section-heading"><h2>🔍 Search Materials</h2></div>
+  <input type="text" class="search" id="search" placeholder="Search file name, subject or category...">
+
+  <section class="filters">
+    <h3>Filter by Subjects — Select Multiple</h3>
+    <div class="subject-filters" id="subjectFilters"></div>
+    <div class="filter-bottom">
+      <select id="categoryFilter">
+        <option value="All">All Categories</option>
+        <option value="Notes">Notes</option>
+        <option value="Syllabus">Syllabus</option>
+        <option value="Question Papers">Question Papers</option>
+        <option value="Assignments">Assignments</option>
+        <option value="Important Questions">Important Questions</option>
+        <option value="Others">Others</option>
+      </select>
+      <button class="clear-btn" id="clearFilters">Clear All Filters</button>
+    </div>
+  </section>
+
+  <div class="section-heading"><h2>📚 My Subjects</h2><span id="subjectCount"></span></div>
+  <div class="subject-grid" id="subjects"></div>
+
+  <div class="section-heading"><h2>📄 Study Documents</h2><span id="documentCount"></span></div>
+  <div class="document-list" id="documents"></div>
+
+  <section class="community" id="community">
+    <div class="community-heading">
+      <div class="community-kicker">Our Student Network</div>
+      <h2>Stay Connected. Stay Inspired.</h2>
+      <p>Follow our academic community for updates, resources, opportunities and more.</p>
+    </div>
+    <div class="instagram-grid" id="instagramGrid"></div>
+  </section>
+</main>
+</div>
+
+<footer>StudyVault © 2026 | Your Personal Academic Library</footer>
+
+<div class="viewer" id="viewer">
+  <div class="viewer-header">
+    <h3 id="viewerTitle">Document Preview</h3>
+    <button class="close" id="closeViewer">✕ Close</button>
+  </div>
+  <div class="preview-content" id="previewContent"></div>
+</div>
+
+<script>
+// ==================================================
+// LIBRARY CONFIGURATION
+// All documents must be in the SAME folder as index.html.
+// Keep every filename exactly the same as the real file.
+// ==================================================
+const library = {
+  subjects: [
+    {
+      id:"daa", name:"DAA", icon:"🧮",
+      description:"Design and Analysis of Algorithms",
+      files:[
+        {title:"DAA Important Questions",file:"DAA Important Questions Questions.docx",category:"Important Questions"},
+        {title:"DAA Mid 1",file:"DAA MID - 1.docx",category:"Question Papers"},
+        {title:"DAA Semester PDF",file:"DAA SEM.pdf",category:"Question Papers"},
+        {title:"DAA Assignment 1",file:"DAA ass 1.pdf",category:"Assignments"},
+        {title:"DAA Notes",file:"DAA.pdf",category:"Notes"},
+        {title:"DAA Semester Important Questions and Answers (Copy)",file:"DAA_SEM_Important_Q_A__b9d5eccb (1).pdf",category:"Important Questions"},
+        {title:"DAA Semester Important Questions and Answers",file:"DAA_SEM_Important_Q_A__b9d5eccb.pdf",category:"Important Questions"},
+        {title:"Dynamic Programming Notes (Copy)",file:"Dynamic Programming (1).pdf",category:"Notes"},
+        {title:"B.Tech Model Question Paper DAA",file:"B.TECH MODEL QP DAA-GGUBT-24.doc",category:"Question Papers"},
+        {title:"Dynamic Programming",file:"Dynamic Programming.pdf",category:"Notes"},
+        {title:"DAA Syllabus",file:"GGU-24-C-SYL.pdf",category:"Syllabus"},
+        {title:"DAA Mid 1 Answers",file:"MID 1 DAA ANSWERS.docx",category:"Important Questions"},
+        {title:"Unit 3 Greedy Algorithm",file:"Unit-3 Greedy Algorithm.pdf",category:"Notes"},
+        {title:"Unit 3",file:"unit 3.pdf",category:"Notes"},
+        {title:"Unit 1",file:"unit-1.docx",category:"Notes"}
+      ]
+    },
+    {
+      id:"atcd", name:"ATCD", icon:"⚙️",
+      description:"Automata Theory and Compiler Design",
+      files:[
+        {title:"ATCD Unit 1 Copy",file:"ATCD -1 (1).pdf",category:"Notes"},
+        {title:"ATCD Unit 1",file:"ATCD -1.pdf",category:"Notes"},
+        {title:"ATCD Assignment 5",file:"ATCD Assignment -5.pdf",category:"Assignments"},
+        {title:"ATCD Mid 1 Important Questions (DOCX)",file:"ATCD Mid -1 Imp Questions.docx",category:"Important Questions"},
+        {title:"ATCD Mid 1 Important Questions (PDF)",file:"ATCD Mid -1 Imp Questions.pdf",category:"Important Questions"},
+        {title:"ATCD Document",file:"ATCD.docx",category:"Notes"},
+        {title:"ATCD Important 2 Mark Questions",file:"Atcd imp 2mark.pdf",category:"Important Questions"},
+        {title:"ATCD Unit Wise Important Topics",file:"Atcd unit wise imp topic for sem.pdf",category:"Important Questions"},
+        {title:"ATCD Model Question Paper",file:"GGU-BT-24-MODEL PAPER- Automata Theory.pdf",category:"Question Papers"},
+        {title:"ATCD Unit 1 Lowercase Copy",file:"atcd-1.pdf",category:"Notes"}
+      ]
+    },
+    {
+      id:"ml", name:"ML", icon:"🤖", description:"Machine Learning",
+      files:[
+        {title:"ML Mid 2 Long Answers",file:"ML MID-2 (LONG).pdf",category:"Important Questions"},
+        {title:"ML Unit 5 Main Copy",file:"ML UNIT-5 main (1).pdf",category:"Notes"},
+        {title:"ML Unit 5 Main",file:"ML UNIT-5 main.pdf",category:"Notes"},
+        {title:"ML Lab",file:"ML lab.pdf",category:"Notes"},
+        {title:"ML LAQ",file:"ML-LAQ.pdf",category:"Important Questions"},
+        {title:"ML Mid 2 Long Answers Copy",file:"ml mid -2 long (1).pdf",category:"Important Questions"},
+        {title:"ML Mid 2 Long Answers",file:"ml mid -2 long.pdf",category:"Important Questions"},
+        {title:"ML 16-24 Copy",file:"ml16-24 (1).pdf",category:"Question Papers"},
+        {title:"ML 16-24",file:"ml16-24.pdf",category:"Question Papers"},
+        {title:"ML 18 Questions and Answers",file:"ml_18_questions_answers.pdf",category:"Important Questions"},
+        {title:"ML Unit 1 Copy",file:"ml_unit_1 (1).pdf",category:"Notes"},
+        {title:"ML Unit 1",file:"ml_unit_1.pdf",category:"Notes"},
+        {title:"ML Unit 2 Copy",file:"ml_unit_2 (1).pdf",category:"Notes"},
+        {title:"ML Unit 5 Copy",file:"ml_unit_5 (1).pdf",category:"Notes"}
+      ]
+    },
+    {
+      id:"cn", name:"CN", icon:"🌐", description:"Computer Networks",
+      files:[
+        {title:"CN Mid 2 LAQs",file:"CN MID-2 LAQS.docx",category:"Important Questions"},
+        {title:"CN Mid 2 Long Answers",file:"CN MID-II long answers.pdf",category:"Important Questions"}
+      ]
+    },
+    {id:"fcc",name:"FCC",icon:"💻",description:"FCC Study Materials",files:[]},
+    {
+      id:"uhv",name:"UHV",icon:"🌱",description:"Universal Human Values",
+      files:[
+        {title:"UHV Important Questions",file:"Important questions 2(UHV).docx",category:"Important Questions"},
+        {title:"UHV Mid 2 LAQs",file:"UHV MID-2 LAQS.pdf",category:"Important Questions"}
+      ]
+    },
+    {
+      id:"fs2",name:"FS2",icon:"📘",description:"FS2 Study Materials",
+      files:[{title:"Long Answers",file:"Long Answers.pdf",category:"Important Questions"}]
+    },
+    {
+      id:"dvl",name:"DVL",icon:"📊",description:"DVL Study Materials",
+      files:[{title:"Project README",file:"README.md",category:"Others"}]
+    }
+  ]
+};
+
+// ==================================================
+// INSTAGRAM COMMUNITY PROFILES
+// Add/remove profiles here. Avatar initials are used
+// because Instagram profile photos need direct image URLs.
+// ==================================================
+const instagramProfiles = [
+  {name:"Saireddy",handle:"@sai_reddie_46",initials:"SR",bio:"Student life • Learning • Good vibes",url:"https://www.instagram.com/sai_reddie_46/"},
+  {name:"Shashankh",handle:"@shashankh.sd",initials:"SH",bio:"Technology • Academics • Growth",url:"https://www.instagram.com/shashankh.sd/"},
+  {name:"Karthikeya",handle:"@karthikeya_radhakrishna",initials:"KR",bio:"Learning, creating and sharing",url:"https://www.instagram.com/karthikeya_radhakrishna/"},
+  {name:"Subbu",handle:"@vicky_2k07",initials:"SU",bio:"Campus moments • Friends • Memories",url:"https://www.instagram.com/vicky_2k07/"},
+  {name:"Hari Krishna",handle:"@hari_krishna069",initials:"HK",bio:"Student community • Everyday updates",url:"https://www.instagram.com/hari_krishna069/"}
+];
+
+// ==================================================
+// APPLICATION STATE
+// ==================================================
+let selectedSubjects = new Set();
+let activeSubjectCard = null;
+const subjectsElement = document.getElementById("subjects");
+const documentsElement = document.getElementById("documents");
+const searchInput = document.getElementById("search");
+const categoryFilter = document.getElementById("categoryFilter");
+
+const allDocuments = library.subjects.flatMap(subject =>
+  subject.files.map(file => ({...file,subjectId:subject.id,subjectName:subject.name}))
+);
+const categoriesUsed = new Set(allDocuments.map(file => file.category));
+document.getElementById("totalSubjects").textContent = library.subjects.length;
+document.getElementById("totalFiles").textContent = allDocuments.length;
+document.getElementById("totalCategories").textContent = categoriesUsed.size;
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+function getExtension(filename){return filename.split(".").pop().toLowerCase();}
+function fileURL(filename){return encodeURI(filename.split("/").map(encodeURIComponent).join("/"));}
+
+function createSubjectFilters(){
+  const container=document.getElementById("subjectFilters");
+  container.innerHTML=library.subjects.map(subject=>`
+    <label class="subject-check">
+      <input type="checkbox" class="subject-filter" value="${subject.id}">
+      ${escapeHTML(subject.name)}
+    </label>`).join("");
+  container.querySelectorAll(".subject-filter").forEach(box=>{
+    box.addEventListener("change",()=>{
+      if(box.checked)selectedSubjects.add(box.value);
+      else selectedSubjects.delete(box.value);
+      activeSubjectCard=null;updateSidebarActive(null);render();
+    });
+  });
 }
 
-.community-heading {
-  text-align: center;
-  margin-bottom: 28px;
+function createSidebar(){
+  const container=document.getElementById("sidebarSubjects");
+  container.innerHTML=library.subjects.map(subject=>`
+    <button class="nav-item" data-subject="${subject.id}">${subject.icon} ${escapeHTML(subject.name)}</button>
+  `).join("");
+  container.querySelectorAll("button").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const id=button.dataset.subject;
+      selectedSubjects.clear();selectedSubjects.add(id);activeSubjectCard=id;
+      updateCheckboxes();updateSidebarActive(id);categoryFilter.value="All";
+      render();document.getElementById("sidebar").classList.remove("open");
+    });
+  });
+}
+function updateCheckboxes(){
+  document.querySelectorAll(".subject-filter").forEach(box=>box.checked=selectedSubjects.has(box.value));
+}
+function updateSidebarActive(id){
+  document.querySelectorAll(".nav-item").forEach(button=>{
+    button.classList.toggle("active",button.dataset.subject===id||(button.id==="allNav"&&!id));
+  });
 }
 
-.community-heading h2 {
-  font-size: 27px;
-  margin-bottom: 10px;
-  background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+function renderSubjects(){
+  const query=searchInput.value.toLowerCase().trim();
+  const filteredSubjects=library.subjects.filter(subject=>{
+    const searchMatch=subject.name.toLowerCase().includes(query)||
+      subject.description.toLowerCase().includes(query)||
+      subject.files.some(file=>(file.title+" "+file.file).toLowerCase().includes(query));
+    const checkboxMatch=selectedSubjects.size===0||selectedSubjects.has(subject.id);
+    const cardMatch=!activeSubjectCard||activeSubjectCard===subject.id;
+    return searchMatch&&checkboxMatch&&cardMatch;
+  });
+  subjectsElement.innerHTML=filteredSubjects.length?filteredSubjects.map(subject=>`
+    <div class="subject-card ${selectedSubjects.has(subject.id)?"selected":""}" data-id="${subject.id}">
+      <div class="subject-icon">${subject.icon}</div>
+      <h3>${escapeHTML(subject.name)}</h3>
+      <p>${escapeHTML(subject.description)}</p>
+      <span class="subject-count">${subject.files.length} document(s)</span>
+    </div>`).join(""):`<div class="empty">No subjects found.</div>`;
+  document.getElementById("subjectCount").textContent=filteredSubjects.length+" subjects";
+  subjectsElement.querySelectorAll(".subject-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+      const id=card.dataset.id;
+      if(selectedSubjects.has(id)&&selectedSubjects.size===1){selectedSubjects.clear();activeSubjectCard=null;}
+      else{selectedSubjects.clear();selectedSubjects.add(id);activeSubjectCard=id;}
+      updateCheckboxes();updateSidebarActive(activeSubjectCard);render();
+    });
+  });
 }
 
-.community-heading p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
+function renderDocuments(){
+  const query=searchInput.value.toLowerCase().trim();
+  const category=categoryFilter.value;
+  const filteredFiles=allDocuments.filter(file=>{
+    const subjectMatch=selectedSubjects.size===0||selectedSubjects.has(file.subjectId);
+    const cardMatch=!activeSubjectCard||file.subjectId===activeSubjectCard;
+    const categoryMatch=category==="All"||file.category===category;
+    const searchMatch=(file.title+" "+file.file+" "+file.subjectName+" "+file.category).toLowerCase().includes(query);
+    return subjectMatch&&cardMatch&&categoryMatch&&searchMatch;
+  });
+  document.getElementById("documentCount").textContent=filteredFiles.length+" documents";
+  documentsElement.innerHTML=filteredFiles.length?filteredFiles.map((file,index)=>{
+    const extension=getExtension(file.file);
+    return `
+      <article class="document">
+        <div class="doc-top">
+          <div class="file-icon">${escapeHTML(extension.toUpperCase())}</div>
+          <div class="doc-info">
+            <h3>${escapeHTML(file.title)}</h3>
+            <p>Subject: ${escapeHTML(file.subjectName)}<br>Category: ${escapeHTML(file.category)}<br>File: ${escapeHTML(file.file)}</p>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <button class="action primary" data-action="preview" data-index="${index}">👁 Preview</button>
+          <button class="action" data-action="open" data-index="${index}">Open</button>
+          <button class="action" data-action="download" data-index="${index}">Download</button>
+        </div>
+      </article>`;
+  }).join(""):`<div class="empty"><h3>No documents found 📂</h3><p>No documents match your current filters.</p></div>`;
+
+  documentsElement.querySelectorAll("[data-action]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const file=filteredFiles[Number(button.dataset.index)];
+      if(!file)return;
+      if(button.dataset.action==="preview")previewFile(file);
+      if(button.dataset.action==="open")window.open(fileURL(file.file),"_blank","noopener");
+      if(button.dataset.action==="download")downloadFile(file);
+    });
+  });
 }
 
-.instagram-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+function showPreviewError(message,file){
+  const url=file?fileURL(file.file):"#";
+  document.getElementById("previewContent").innerHTML=`
+    <div class="preview-message">
+      <h2>Preview could not be loaded</h2>
+      <p>${escapeHTML(message)}</p>
+      <p style="margin-top:12px"><a href="${url}" target="_blank" rel="noopener">Try opening the original file</a></p>
+    </div>`;
 }
 
-.instagram-card {
-  position: relative;
-  padding: 23px 17px;
-  text-align: center;
-  border-radius: 17px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  transition: transform .3s ease, box-shadow .3s ease;
-}
+async function previewFile(file){
+  const viewer=document.getElementById("viewer");
+  const content=document.getElementById("previewContent");
+  document.getElementById("viewerTitle").textContent=file.title;
+  viewer.classList.add("show");
+  content.innerHTML='<div class="preview-message"><h3>Loading preview...</h3><p>Please wait.</p></div>';
+  const extension=getExtension(file.file);
+  const url=fileURL(file.file);
 
-.instagram-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 2px;
-  border-radius: 17px;
-  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: .65;
-}
-
-.instagram-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 30px rgba(193, 53, 132, .18);
-}
-
-.instagram-avatar {
-  width: 88px;
-  height: 88px;
-  margin: 0 auto 15px;
-  border-radius: 50%;
-  padding: 3px;
-  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
-}
-
-.instagram-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid var(--card);
-}
-
-.instagram-avatar-fallback {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 3px solid var(--card);
-  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-  color: white;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.instagram-name {
-  font-size: 17px;
-  margin-bottom: 6px;
-}
-
-.instagram-username {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.instagram-bio {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-  min-height: 38px;
-  margin-bottom: 18px;
-}
-
-.instagram-follow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-  padding: 11px 14px;
-  border: 0;
-  border-radius: 9px;
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-  text-decoration: none;
-  background: linear-gradient(100deg, #833ab4, #e1306c, #f77737);
-  transition: opacity .25s, transform .25s;
-}
-
-.instagram-follow:hover {
-  opacity: .9;
-  transform: scale(1.03);
-}
-
-.instagram-follow svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-
-@media(max-width:600px) {
-  .community-section {
-    padding: 20px 13px;
+  try{
+    if(extension==="pdf"){
+      content.innerHTML=`<iframe src="${url}#toolbar=1&navpanes=1" title="PDF Preview"></iframe>`;
+      return;
+    }
+    if(extension==="docx"){
+      if(typeof mammoth==="undefined")throw new Error("DOCX preview library did not load. Check your internet connection.");
+      const response=await fetch(url);
+      if(!response.ok)throw new Error("File not found. Check the exact filename and location.");
+      const arrayBuffer=await response.arrayBuffer();
+      const result=await mammoth.convertToHtml({arrayBuffer});
+      content.innerHTML=`<div class="docx-content">${result.value}</div>`;
+      return;
+    }
+    if(extension==="doc"){
+      if(location.protocol==="http:"||location.protocol==="https:"){
+        const publicURL=new URL(file.file,location.href).href;
+        const viewerURL="https://docs.google.com/gview?embedded=1&url="+encodeURIComponent(publicURL);
+        content.innerHTML=`<iframe src="${viewerURL}" title="Word DOC Preview"></iframe>
+          <div class="preview-message">If the preview does not load, use Open or Download.</div>`;
+      }else{
+        showPreviewError("Older .DOC files cannot be displayed directly by most browsers when the website is opened from a local file. The Preview button is available; use the Download button to open it in Microsoft Word, or host the site publicly to use the online viewer.",file);
+      }
+      return;
+    }
+    if(extension==="md"){
+      const response=await fetch(url);
+      if(!response.ok)throw new Error("File not found. Check the exact filename and location.");
+      const text=await response.text();
+      content.innerHTML=`<div class="docx-content"><pre style="white-space:pre-wrap;font-family:Arial;line-height:1.7">${escapeHTML(text)}</pre></div>`;
+      return;
+    }
+    showPreviewError("Preview is not supported for this file type. You can still open or download it.",file);
+  }catch(error){
+    showPreviewError(error.message||"Could not load this file. Check the filename and make sure the file is beside index.html.",file);
   }
-
-  .community-heading h2 {
-    font-size: 22px;
-  }
-
-  .instagram-grid {
-    grid-template-columns: 1fr;
-  }
 }
+
+function downloadFile(file){
+  const link=document.createElement("a");
+  link.href=fileURL(file.file);link.download=file.file;
+  document.body.appendChild(link);link.click();link.remove();
+}
+
+function renderInstagram(){
+  const icon=`<svg class="insta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>`;
+  document.getElementById("instagramGrid").innerHTML=instagramProfiles.map(profile=>`
+    <article class="insta-card">
+      <div class="insta-inner">
+        <div class="avatar"><span>${escapeHTML(profile.initials)}</span></div>
+        <div class="insta-name">${escapeHTML(profile.name)}</div>
+        <div class="insta-handle">${escapeHTML(profile.handle)}</div>
+        <p class="insta-bio">${escapeHTML(profile.bio)}</p>
+        <a class="follow-btn" href="${escapeHTML(profile.url)}" target="_blank" rel="noopener noreferrer">
+          ${icon} Follow on Instagram
+        </a>
+      </div>
+    </article>`).join("");
+}
+
+function render(){renderSubjects();renderDocuments();}
+function clearAllFilters(){
+  selectedSubjects.clear();activeSubjectCard=null;
+  document.querySelectorAll(".subject-filter").forEach(box=>box.checked=false);
+  searchInput.value="";categoryFilter.value="All";updateSidebarActive(null);render();
+}
+
+document.getElementById("allNav").addEventListener("click",clearAllFilters);
+document.getElementById("clearFilters").addEventListener("click",clearAllFilters);
+searchInput.addEventListener("input",render);
+categoryFilter.addEventListener("change",render);
+document.getElementById("closeViewer").addEventListener("click",()=>{
+  document.getElementById("viewer").classList.remove("show");
+  document.getElementById("previewContent").innerHTML="";
+});
+document.getElementById("viewer").addEventListener("click",event=>{
+  if(event.target.id==="viewer"){
+    document.getElementById("viewer").classList.remove("show");
+    document.getElementById("previewContent").innerHTML="";
+  }
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")document.getElementById("viewer").classList.remove("show");
+});
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+  document.getElementById("themeBtn").textContent=document.body.classList.contains("dark")?"☀️ Theme":"🌙 Theme";
+});
+document.getElementById("menuBtn").addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+createSubjectFilters();
+createSidebar();
+renderInstagram();
+render();
+</script>
+</body>
+</html>
